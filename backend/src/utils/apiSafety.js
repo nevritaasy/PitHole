@@ -2,9 +2,9 @@ const crypto = require('node:crypto');
 
 function fail(res, code, message) { return res.status(code).json({ status: 'error', message }); }
 function allowedOrigins() {
-  const configured = [process.env.FRONTEND_ORIGINS, process.env.FRONTEND_URL]
-    .filter(Boolean)
-    .join(',')
+  // Keep existing Railway FRONTEND_URL settings working; the new name wins
+  // when explicitly set, so stale legacy origins cannot expand the allowlist.
+  const configured = (process.env.FRONTEND_ORIGINS ?? process.env.FRONTEND_URL ?? '')
     .split(',')
     .map(v => v.trim().replace(/\/+$/, ''))
     .filter(Boolean);

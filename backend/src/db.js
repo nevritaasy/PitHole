@@ -11,9 +11,7 @@ const memoryDb = {
   nextId: 1,
 };
 
-/**
- * Inisialisasi tabel PostgreSQL
- */
+// Inisialisasi tabel PostgreSQL
 async function initDb() {
   let client;
   isPgConnected = false;

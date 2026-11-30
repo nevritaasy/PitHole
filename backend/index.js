@@ -14,7 +14,6 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 app.disable('x-powered-by');
-// Set only when the deployment's trusted proxy topology is known.
 if (process.env.TRUST_PROXY_HOPS) app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS));
 app.use(cors({ origin: (origin, done) => done(null, !origin || safety.allowedOrigins().has(origin)), credentials: true }));
 app.use(safety.checkOrigin);
@@ -98,10 +97,8 @@ app.post('/api/v1/admin/logout', async (req, res) => {
   return res.json({ status: 'success' });
 });
 
-/**
- * 1. Endpoint Upload Batch dari MicroSD ESP32
- * POST /api/v1/potholes/batch-upload
- */
+// 1. Endpoint Upload Batch dari MicroSD ESP32
+// POST /api/v1/potholes/batch-upload
 app.post('/api/v1/potholes/batch-upload', safety.requireDevice, safety.validateBatch, async (req, res, next) => {
   try {
     const { sync_time, potholes } = req.body;
@@ -129,10 +126,8 @@ app.post('/api/v1/potholes/batch-upload', safety.requireDevice, safety.validateB
   }
 });
 
-/**
- * 2. Endpoint Download/Sync untuk ESP32
- * GET /api/v1/potholes/sync?last_sync={timestamp}
- */
+// 2. Endpoint Download/Sync untuk ESP32
+// GET /api/v1/potholes/sync?last_sync={timestamp}
 app.get('/api/v1/potholes/sync', safety.requireDevice, async (req, res, next) => {
   try {
     const { last_sync } = req.query;
@@ -152,10 +147,8 @@ app.get('/api/v1/potholes/sync', safety.requireDevice, async (req, res, next) =>
   }
 });
 
-/**
- * 3. Endpoint Ambil Seluruh Data Pothole untuk React Frontend
- * GET /api/v1/potholes
- */
+// 3. Endpoint Ambil Seluruh Data Pothole untuk React Frontend
+// GET /api/v1/potholes
 app.get('/api/v1/potholes', async (req, res, next) => {
   try {
     const list = await potholeService.getAllPotholes();
@@ -182,10 +175,8 @@ app.get('/api/v1/potholes', async (req, res, next) => {
   }
 });
 
-/**
- * 4. Endpoint Ambil 1 Detail Pothole
- * GET /api/v1/potholes/:id
- */
+// 4. Endpoint Ambil 1 Detail Pothole
+// GET /api/v1/potholes/:id
 app.get('/api/v1/potholes/:id', safety.validId, async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -202,10 +193,8 @@ app.get('/api/v1/potholes/:id', safety.validId, async (req, res, next) => {
   }
 });
 
-/**
- * 5. Endpoint Update Status Pothole (Admin)
- * PATCH /api/v1/potholes/:id/status
- */
+// 5. Endpoint Update Status Pothole (Admin)
+// PATCH /api/v1/potholes/:id/status
 app.patch('/api/v1/potholes/:id/status', adminAuth.requireAdmin, safety.validId, async (req, res, next) => {
   try {
     const { id } = req.params;
