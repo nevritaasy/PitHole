@@ -1,7 +1,6 @@
 const bcrypt = require('bcryptjs');
 const { initDb, isPgConnected, pool } = require('../src/db');
 
-// Usage: npm run create-admin -- <username> <password>
 async function main() {
   const [username, password] = process.argv.slice(2);
   if (!username || username.length > 100 || !password || password.length < 12 || Buffer.byteLength(password, 'utf8') > 72) {

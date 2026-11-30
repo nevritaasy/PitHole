@@ -1,7 +1,5 @@
-/**
- * Menghitung jarak presisi antara dua titik koordinat (lat1, lon1) dan (lat2, lon2) dalam satuan meter
- * Menggunakan formula Haversine.
- */
+// Menghitung jarak presisi antara dua titik koordinat (lat1, lon1) dan (lat2, lon2) dalam satuan meter 
+// Menggunakan formula Haversine.
 function getHaversineDistance(lat1, lon1, lat2, lon2) {
   const R = 6371000; // Radius Bumi dalam meter
   const toRad = (angle) => (angle * Math.PI) / 180;
